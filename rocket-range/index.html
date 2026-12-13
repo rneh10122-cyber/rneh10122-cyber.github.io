@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rocket Range: Launch &amp; Fly · 로켓 레인지</title>
+<meta name="description" content="A 3D launch-and-upgrade game. Start with a slingshot, end with a star cruiser. 로켓 레인지: 새총에서 우주선까지, 멀리 날려라!">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:#14243f;font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#eef5fc;overflow-x:clip}
+.hero{background:linear-gradient(#286ed2,#6fa9e6 70%,#9fd0f2);color:#fff;text-align:center;padding:56px 20px 110px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-120px;height:200px;border-radius:50%;background:#58963e}
+.hero img{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 30px rgba(0,30,80,.35)}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.1;margin:18px 0 6px;text-shadow:0 3px 0 #1b4f9a}
+.tag{font-size:18px;font-weight:600;opacity:.95;margin:0}
+.lang{position:absolute;top:14px;right:16px;z-index:2;font-size:14px}.lang a{color:#fff}
+main{max-width:860px;margin:-60px auto 0;padding:0 18px 56px;position:relative;z-index:1}
+.card{background:#fff;border-radius:20px;padding:24px 24px 16px;box-shadow:0 6px 24px rgba(20,40,80,.1);margin-bottom:20px}
+h2{font-size:21px;margin:0 0 10px}
+ul{padding-left:20px;margin:0 0 8px}li{margin:4px 0}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.shots img{height:440px;border-radius:18px;box-shadow:0 6px 18px rgba(20,40,80,.18);scroll-snap-align:center;flex:none}
+.links{text-align:center;font-size:15px;color:#4a5a78}.links a{color:#2563eb;margin:0 8px}
+[data-l=ko]{display:none}body.ko [data-l=ko]{display:revert}body.ko [data-l=en]{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+<p class="lang"><a href="#" id="sw" data-l="en">한국어</a><a href="#" id="sw2" data-l="ko">English</a></p>
+<img src="icon.png" alt="Rocket Range icon">
+<h1 data-l="en">Rocket Range</h1><h1 data-l="ko">로켓 레인지</h1>
+<p class="tag" data-l="en">Pull, aim, release, and fly farther every launch.</p>
+<p class="tag" data-l="ko">당기고, 조준하고, 놓으면 날아가요. 매번 더 멀리!</p>
+</header>
+<main>
+<section class="card">
+<div class="shots"><img src="shot-2.jpg" alt="In flight"><img src="shot-1.jpg" alt="Upgrades"><img src="shot-3.jpg" alt="Boss stage"></div>
+</section>
+<section class="card" data-l="en">
+<h2>About the game</h2>
+<p>Rocket Range is a 3D launch-and-upgrade game for iPhone. Start with a slingshot and a pebble, then evolve into catapults, cannons, missile silos and railguns, and from steel balls and cannonballs to rockets and spaceships.</p>
+<ul>
+<li>Reach the clear distance to beat each stage, or fly past several at once</li>
+<li>Steer through rock pillars, skyscrapers, air mines, asteroids and meteor showers</li>
+<li>10 regions from green fields to the nebula abyss, in day, sunset and night</li>
+<li>A boss every 5 stages: 20 bosses with their own attacks. Hit the red weak spot for ×1.5 damage</li>
+<li>Boss treasure chests, permanent medals, 21 upgrades and evolutions</li>
+<li>Idle income while you're away, Game Center leaderboards, fully playable offline</li>
+</ul>
+</section>
+<section class="card" data-l="ko">
+<h2>게임 소개</h2>
+<p>로켓 레인지는 아이폰용 3D 발사 업그레이드 게임이에요. 새총과 돌멩이로 시작해 투석기, 대포, 미사일 사일로, 레일건으로 발사대를 키우고, 쇠구슬과 포탄에서 로켓과 우주선까지 발사체를 진화시켜요.</p>
+<ul>
+<li>클리어 거리에 도달하면 스테이지 돌파, 한 번에 여러 단계도 가능</li>
+<li>바위 기둥, 빌딩, 공중 기뢰, 소행성, 운석을 피해 조종</li>
+<li>푸른 들판부터 성운 심연까지 10개 지역, 낮·노을·밤</li>
+<li>5스테이지마다 보스! 공격 방식이 다른 보스 20종, 빨간 약점을 맞히면 피해 1.5배</li>
+<li>보스 보물 상자와 영구 훈장, 강화 21종과 진화</li>
+<li>자리를 비워도 쌓이는 수익, Game Center 랭킹, 오프라인 플레이</li>
+</ul>
+</section>
+<p class="links"><span data-l="en"><a href="support.html">Support</a>·<a href="privacy.html">Privacy Policy</a></span><span data-l="ko"><a href="support-ko.html">고객 지원</a>·<a href="privacy.html#ko">개인정보처리방침</a></span><br>© 2026 rneh10122-cyber</p>
+</main>
+<script>
+(function(){var b=document.body,ko=/^ko/i.test(navigator.language||'');function set(k){b.classList.toggle('ko',k);document.documentElement.lang=k?'ko':'en'}set(ko);
+document.getElementById('sw').onclick=function(e){e.preventDefault();set(true)};document.getElementById('sw2').onclick=function(e){e.preventDefault();set(false)}})();
+</script>
+</body>
+</html>
