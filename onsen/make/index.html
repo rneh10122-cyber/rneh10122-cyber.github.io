@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>온천 선물 만들기</title>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Galmuri;src:url(font.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--wood:#a9622f;--dark:#452a1e;--paper:#fff8ea;--sand:#f3e3c3;--line:#d9bd8c;--green:#24594a;--teal:#176b58;--gold:#ffd27c;--red:#b23a28;--faded:#7b6250}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2f6a55;color:var(--dark);font:16px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,nav,button,.go,.ticket b,legend{font-family:Galmuri,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{height:clamp(150px,27vw,290px);background:#3b8f97 url(top.webp) center 62%/cover;image-rendering:pixelated;display:flex;align-items:flex-end;justify-content:center}
+h1{margin:0 16px -1px;padding:14px 26px 12px;background:var(--wood);color:#fff3dc;border:3px solid var(--dark);border-bottom:0;border-radius:12px 12px 0 0;font-size:clamp(22px,4.6vw,34px);line-height:1.1}
+main{background:var(--paper);border-top:3px solid var(--dark);padding:0 max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left));min-height:70vh}
+.in{max-width:980px;margin:auto}
+nav{display:flex;gap:8px;padding:18px 0 22px}
+button,.go{font-size:16px;line-height:1.3;min-height:46px;padding:10px 18px;border:2px solid var(--dark);border-radius:9px;background:var(--green);color:#fff6e2;box-shadow:0 3px 0 var(--dark);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:active,.go:active{translate:0 2px;box-shadow:0 1px 0 var(--dark)}
+button.plain{background:var(--sand);color:var(--dark)}
+button[aria-selected=true],button[aria-pressed=true],.gold{background:var(--gold);color:var(--dark)}
+button[aria-pressed=true]{outline:2px solid var(--dark);outline-offset:-5px}button[aria-pressed=true]:focus-visible{outline:3px solid #2b7fd0;outline-offset:2px}
+button.red{background:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2b7fd0;outline-offset:2px}
+nav button{flex:1;max-width:220px;font-size:18px}
+[hidden]{display:none!important}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+h2{font-size:21px;margin:0 0 12px;line-height:1.25}
+label,legend{display:block;font-size:16px;font-weight:700;margin:0 0 6px;padding:0}
+fieldset{border:0;margin:0 0 18px;padding:0}
+.f{margin-bottom:18px}
+small,.s{font-size:14px;color:var(--faded);display:block;margin-top:5px;font-weight:400}
+input,select{width:100%;min-height:46px;font:16px/1.3 inherit;font-family:inherit;font-size:16px;color:var(--dark);background:#fff;border:2px solid var(--dark);border-radius:9px;padding:9px 12px}
+input[type=range]{padding:0;min-height:36px;accent-color:var(--teal);border:0;background:none}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{flex:1 0 auto;min-width:64px;padding:8px 12px;box-shadow:none}
+.side{position:sticky;top:16px}
+.ticket{background:var(--gold);border:3px solid var(--dark);border-radius:12px;padding:20px 20px 18px;position:relative;box-shadow:0 5px 0 #c98f3d,0 5px 0 3px var(--dark);margin:0 3px 26px}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:18px;height:30px;margin-top:-15px;background:var(--paper);border:3px solid var(--dark)}
+.ticket:before{left:-3px;border-left:0;border-radius:0 16px 16px 0}
+.ticket:after{right:-3px;border-right:0;border-radius:16px 0 0 16px}
+.ticket div{padding:0 20px;text-align:center}
+.ticket b{display:block;font-size:clamp(24px,5vw,34px);line-height:1.15;overflow-wrap:anywhere;margin-bottom:10px}
+.ticket ul{list-style:none;margin:0;padding:10px 0 0;border-top:2px dashed #b57a2d}
+.big{width:100%;font-size:18px;min-height:54px}
+.out{background:#e4f1e6;border:2px solid var(--green);border-radius:12px;padding:20px;margin-top:22px}
+.out ol{margin:0 0 14px;padding-left:22px}.out li{margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.code{font:700 22px/1.3 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:2px solid var(--green);border-radius:8px;padding:10px 12px;display:block;text-align:center;overflow-wrap:anywhere;margin:0 0 12px}
+.say{margin:12px 0 0;font-weight:700}.say.bad{color:var(--red)}.say.good{color:var(--teal)}
+section.more{border-top:2px solid var(--line);margin-top:34px;padding-top:26px}
+.find{display:flex;gap:10px}.find button{flex:none}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.list b{overflow-wrap:anywhere}
+.list button{min-height:44px;padding:6px 14px;font-size:14px;box-shadow:none;flex:none}
+.bodies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bodies button{display:block;padding:4px 2px 8px;font-size:14px;box-shadow:none}
+.bodies canvas{width:100%;display:block}
+.stage{background:#9cbf7c;border:3px solid var(--dark);border-radius:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px;overflow:hidden}
+.stage canvas{width:100%;display:block;image-rendering:pixelated}
+.stage p{grid-column:1/-1;margin:0;text-align:center;background:var(--wood);color:#fff3dc;font:16px/1.3 Galmuri,sans-serif;padding:9px}
+#photo{display:block;width:100%;border:2px solid var(--dark);border-radius:9px;touch-action:pan-y;cursor:crosshair;margin-top:10px}
+.sw{display:flex;gap:0;border:2px solid var(--dark);border-radius:7px;overflow:hidden;height:26px;margin-top:10px}.sw i{flex:1}
+.fur button{flex:1 0 auto;min-width:76px;display:inline-flex;gap:8px}
+.fur i{width:18px;height:18px;border-radius:5px;border:1px solid #0006;display:block}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static}#pet .two{gap:18px}#pet .side{display:contents}.stage{order:-1;position:sticky;top:0;z-index:2;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}}
+@media(max-width:420px){.bodies{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:16px;padding-inline:8px}.find{flex-direction:column}}
+@media print{header,nav{display:none}}
+</style>
+</head>
+<body>
+<header><h1>온천 선물 만들기</h1></header>
+<main><div class="in">
+<nav role="tablist"><button id="t-coupon" role="tab" aria-selected="true">쿠폰</button><button id="t-pet" role="tab" aria-selected="false">강아지·고양이</button></nav>
+
+<div id="coupon">
+ <div class="two">
+  <form id="cf" autocomplete="off">
+   <div class="f"><label for="word">쿠폰 이름</label><input id="word" maxlength="24" placeholder="예) 따끈한봄, HELLO2027">
+    <small>한글, 영어, 숫자로 네 글자부터. 띄어쓰기와 대소문자는 달라도 받을 수 있어요.</small></div>
+   <fieldset><legend>도토리</legend><div class="pick" data-k="acorns"></div>
+    <small>그 사람이 몇 분 동안 버는 만큼이에요. 새로 시작한 분도 쓰니 10분이 알맞아요.</small></fieldset>
+   <div class="f"><label for="item">가구 1개</label><select id="item"></select></div>
+   <fieldset><legend>드문 손님</legend><div class="pick" data-k="rare"></div>
+    <small>이만큼의 손님이 오는 동안 드문 친구가 더 자주 놀러 와요.</small></fieldset>
+   <div class="f"><label for="until">마지막 날</label><input id="until" type="date"><small>비워 두면 언제까지나 쓸 수 있어요.</small></div>
+  </form>
+  <div class="side">
+   <div class="ticket"><div><b id="tw"></b><ul id="tl"></ul></div></div>
+   <button id="cmake" class="gold big">쿠폰 만들기</button>
+   <p id="csay" class="say bad" role="status"></p>
+   <div id="cout" class="out" hidden></div>
+  </div>
+ </div>
+ <section class="more"><h2>만든 쿠폰 확인하기</h2>
+  <form id="ff" class="find"><input id="fw" maxlength="24" aria-label="확인할 쿠폰 이름" placeholder="쿠폰 이름"><button>확인</button></form>
+  <div id="fout"></div></section>
+</div>
+
+<div id="pet" hidden>
+ <div class="two">
+  <form id="pf" autocomplete="off">
+   <fieldset><legend>닮은 몸</legend><div class="bodies" id="bodies"></div></fieldset>
+   <fieldset><legend>털색</legend>
+    <div class="pick fur" id="furs"></div>
+    <div class="f" style="margin:14px 0 0"><label for="file">사진에서 고르기</label><input id="file" type="file" accept="image/*">
+     <canvas id="photo" hidden></canvas>
+     <small id="psay">사진은 이 휴대폰 안에서만 쓰고 어디에도 올리지 않아요.</small>
+     <button id="again" type="button" class="plain" hidden>고른 자리 지우기</button></div>
+    <div class="sw" id="sw" aria-hidden="true"></div>
+    <label for="tone" style="margin-top:12px">밝기</label><input id="tone" type="range" min="-40" max="40" value="0"></fieldset>
+   <fieldset><legend>얼굴과 가슴의 흰 털</legend><div class="pick" id="white"></div></fieldset>
+   <div class="f"><label for="name">이름</label><input id="name" maxlength="8" placeholder="여덟 글자까지"></div>
+   <details><summary>성격 (적지 않아도 돼요)</summary><div id="ask"></div></details>
+  </form>
+  <div class="side">
+   <div class="stage"><canvas id="v0" width="224" height="200"></canvas><canvas id="v1" width="224" height="200"></canvas><canvas id="v2" width="224" height="200"></canvas><canvas id="v3" width="224" height="200"></canvas><p id="vn"></p></div>
+   <button id="pmake" class="gold big">초대 코드 만들기</button>
+   <p id="psay2" class="say bad" role="status"></p>
+   <div id="pout" class="out" hidden></div>
+   <p class="s">얼룩이 있거나 다리가 아주 짧은 아이는 새로 그려야 해서 여기에서는 만들 수 없어요.</p>
+  </div>
+ </div>
+</div>
+
+<section class="more"><h2>이 기기에서 만든 것</h2><ul class="list" id="mine"></ul></section>
+</div></main>
+<script>
+{
+// ---- where things are. The game reads the same address (gifts.json, "online").
+const BASE='https://rneh10122-cyber.github.io/onsen/',REPO='https://github.com/rneh10122-cyber/rneh10122-cyber.github.io',DIR='onsen/c/'
+const ITEMS=['나무 벤치','찻상','평상','종이등','꽃 화분','수건 함','대나무','정원등']
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+
+// ---- the lock, the same as in tools/gifts.cjs and online.gd
+const bytes=t=>new TextEncoder().encode(t)
+const join=(...list)=>{const out=new Uint8Array(list.reduce((n,a)=>n+a.length,0));let at=0;for(const a of list){out.set(a,at);at+=a.length}return out}
+const hmac=async(key,data)=>new Uint8Array(await crypto.subtle.sign('HMAC',await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']),data))
+const plain=word=>word.normalize('NFC').toUpperCase().replace(/[^A-Z0-9가-힣]/g,'')
+async function keyOf(code){
+  const raw=await crypto.subtle.importKey('raw',bytes(plain(code)),'PBKDF2',false,['deriveBits'])
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes('onsen-gift'),iterations:2000},raw,256))
+}
+const markOf=async key=>[...(await hmac(key,bytes('mark'))).slice(0,10)].map(b=>b.toString(16).padStart(2,'0')).join('')
+const aes=async(key,use)=>crypto.subtle.importKey('raw',await hmac(key,bytes('lock')),'AES-CBC',false,[use])
+async function lock(key,what){
+  const iv=crypto.getRandomValues(new Uint8Array(16))
+  const body=join(iv,new Uint8Array(await crypto.subtle.encrypt({name:'AES-CBC',iv},await aes(key,'encrypt'),bytes(JSON.stringify(what)))))
+  return btoa(String.fromCharCode(...join(body,await hmac(await hmac(key,bytes('seal')),body))))
+}
+async function unlock(key,text){
+  const box=Uint8Array.from(atob(text.trim()),c=>c.charCodeAt(0)),body=box.slice(0,-32),seal=await hmac(await hmac(key,bytes('seal')),body)
+  if(!box.slice(-32).every((b,i)=>b===seal[i]))throw Error('seal')
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:body.slice(0,16)},await aes(key,'decrypt'),body.slice(16))))
+}
+// null when there is no such file, undefined when the web did not answer
+async function there(mark){
+  try{const r=await fetch(BASE+'c/'+mark+'.txt?'+Date.now(),{cache:'no-store'});return r.ok?(await r.text()).trim():r.status===404?null:undefined}catch{return undefined}
+}
+
+// ---- what was made on this device
+let made=[];try{made=JSON.parse(localStorage.getItem('onsen-made'))||[]}catch{}
+function keep(one){made=[one,...made.filter(m=>m.code!==one.code)].slice(0,300);try{localStorage.setItem('onsen-made',JSON.stringify(made))}catch{}list()}
+function list(){
+  $('mine').innerHTML=made.map((m,i)=>`<li><span><b>${esc(m.code)}</b><small>${esc(m.what)} · ${esc(m.day)}</small></span><button type="button" class="plain" data-i="${i}">복사</button></li>`).join('')||'<li>아직 없어요. 만들면 여기에 적어 둘게요. 다른 기기에서는 보이지 않으니 초대 코드는 꼭 따로 적어 두세요.</li>'
+}
+$('mine').onclick=e=>{if(e.target.dataset.i)copy(made[e.target.dataset.i].code,e.target)}
+async function copy(text,button){
+  const was=button.textContent
+  try{await navigator.clipboard.writeText(text);button.textContent='복사했어요'}catch{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();button.textContent=document.execCommand('copy')?'복사했어요':'길게 눌러 복사해 주세요';a.remove()}
+  setTimeout(()=>button.textContent=was,1800)
+}
+const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+// ---- bringing a file to the web: GitHub opens with everything filled in
+let watch=0
+function bring(box,{mark,text,code,old,extra=''}){
+  const fresh=`${REPO}/new/main/onsen/c?filename=${mark}.txt&value=${encodeURIComponent(text)}`
+  box.innerHTML=`<h2>이제 인터넷에 올려요</h2>${extra}<ol>${old
+    ?`<li><button type="button" id="cp" class="plain">새 내용 복사</button></li><li><a class="go" target="_blank" rel="noopener" href="${REPO}/edit/main/${DIR}${mark}.txt">GitHub 열기</a></li><li>안의 글을 모두 지우고 붙여 넣은 뒤 초록색 <b>Commit changes</b>를 두 번 눌러요.</li>`
+    :`<li><a class="go" target="_blank" rel="noopener" href="${fresh}">GitHub 열기</a></li><li>내용은 이미 채워져 있어요. 초록색 <b>Commit changes</b>를 두 번 눌러요.</li>`}<li>이 화면으로 돌아와요. 올라가면 아래에 알려 드릴게요.</li></ol>
+    <p class="say" id="live">기다리고 있어요…</p>
+    <details><summary>GitHub에서 잘 안 되나요?</summary><small>GitHub 계정으로 로그인해 주세요. GitHub 앱이 대신 열리면 버튼을 길게 눌러 브라우저에서 열어 주세요. 내용이 비어 있으면 아래 두 가지를 복사해 붙여 넣으면 돼요.</small><div class="row" style="margin-top:10px"><button type="button" class="plain" id="cn">파일 이름 복사</button><button type="button" class="plain" id="ct">내용 복사</button></div></details>`
+  box.hidden=false
+  for(const [id,t] of [['cp',text],['cn',mark+'.txt'],['ct',text]]){const b=box.querySelector('#'+id);if(b)b.onclick=()=>copy(t,b)}
+  const turn=++watch,say=box.querySelector('#live'),end=Date.now()+20*60e3
+  const look=async()=>{
+    if(turn!==watch)return
+    if(!document.hidden&&await there(mark)===text){if(turn!==watch)return;say.textContent=`올라갔어요! 이제 게임에서 ‘${code}’ 코드를 쓸 수 있어요.`;say.className='say good';return}
+    if(Date.now()<end)setTimeout(look,6000);else say.textContent='아직 안 보여요. GitHub에서 저장했는지 확인해 주세요.'
+  }
+  setTimeout(look,4000)
+  box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+}
+const told=g=>[g.acorns&&`도토리 ${g.acorns}분어치`,g.item!=null&&`${ITEMS[g.item]} 1개`,g.rare&&`드문 손님 (손님 ${g.rare}명 동안)`,g.pet&&(g.pet.name?g.pet.name+'의 초대장':'우리 아이 초대장')].filter(Boolean)
+
+// ---- coupons
+const gift={acorns:10,rare:0},PICK={acorns:[[0,'없음'],[10,'10분'],[20,'20분'],[30,'30분'],[60,'60분']],rare:[[0,'없음'],[4,'4명'],[8,'8명'],[16,'16명']]}
+$('item').innerHTML='<option value="">없음</option>'+ITEMS.map((n,i)=>`<option value="${i}">${n}</option>`).join('')
+function picks(){for(const box of document.querySelectorAll('[data-k]')){const k=box.dataset.k,all=PICK[k].some(p=>p[0]===gift[k])?PICK[k]:[...PICK[k],[gift[k],gift[k]+(k==='acorns'?'분':'명')]];box.innerHTML=all.map(([v,t])=>`<button type="button" class="plain" aria-pressed="${gift[k]===v}" data-v="${v}">${t}</button>`).join('')}}
+for(const box of document.querySelectorAll('[data-k]'))box.onclick=e=>{if(e.target.dataset.v){gift[box.dataset.k]=+e.target.dataset.v;ticket()}}
+const inside=()=>({...gift.acorns&&{acorns:gift.acorns},...$('item').value!==''&&{item:+$('item').value},...gift.rare&&{rare:gift.rare}})
+function ticket(){
+  picks()
+  $('tw').textContent=plain($('word').value)||'쿠폰 이름'
+  const all=told(inside());$('tl').innerHTML=(all.length?all:['선물을 골라 주세요']).concat($('until').value?[$('until').value.replaceAll('-','. ')+'까지']:[]).map(t=>`<li>${t}</li>`).join('')
+}
+$('cf').oninput=()=>{ticket();$('cout').hidden=true;watch++;$('csay').textContent=''}
+$('cf').onclick=e=>{if(e.target.dataset.v){$('cout').hidden=true;watch++}}
+$('cf').onsubmit=e=>e.preventDefault()
+$('cmake').onclick=async()=>{
+  const code=plain($('word').value),what=inside(),until=$('until').value,say=t=>$('csay').textContent=t
+  if([...code].length<4)return say('쿠폰 이름을 네 글자 이상 적어 주세요.')
+  if(!Object.keys(what).length)return say('선물을 하나 이상 골라 주세요.')
+  if(until&&until<today())return say('마지막 날이 이미 지났어요.')
+  say('');$('cmake').disabled=true
+  const key=await keyOf(code),mark=await markOf(key),old=await there(mark),text=await lock(key,until?{gift:what,until}:{gift:what})
+  $('cmake').disabled=false
+  if(old===undefined)say('인터넷이 연결되지 않아 같은 이름이 있는지 확인하지 못했어요.')
+  keep({code,what:told(what).join(', '),day:today()})
+  bring($('cout'),{mark,text,code,old,extra:old?'<p><b>같은 이름의 쿠폰이 이미 있어요.</b> 올리면 내용이 바뀌고, 이미 받은 분은 다시 받지 못해요.</p>':''})
+}
+$('ff').onsubmit=async e=>{
+  e.preventDefault();const code=plain($('fw').value),box=$('fout')
+  if([...code].length<4)return void(box.innerHTML='<p class="say bad">쿠폰 이름을 네 글자 이상 적어 주세요.</p>')
+  box.innerHTML='<p class="say">찾고 있어요…</p>'
+  const key=await keyOf(code),mark=await markOf(key),text=await there(mark)
+  if(!text)return void(box.innerHTML=`<p class="say bad">${text===null?'그런 쿠폰은 없어요.':'지금은 확인할 수 없어요. 인터넷을 확인해 주세요.'}</p>`)
+  let got;try{got=await unlock(key,text)}catch{return void(box.innerHTML='<p class="say bad">파일의 내용이 잘못되었어요. 다시 만들어 올려 주세요.</p>')}
+  box.innerHTML=`<div class="out"><h2>${code}</h2><p>${told(got.gift).map(esc).join(', ')}<br>${got.until?esc(got.until)+'까지'+(got.until<today()?' (지났어요)':''):'기한 없음'}</p><div class="row">${got.gift.pet?'':'<button type="button" id="chg">내용 바꾸기</button>'}<a class="go" style="background:var(--red)" target="_blank" rel="noopener" href="${REPO}/delete/main/${DIR}${mark}.txt">없애기</a></div><small>없애기를 누르면 GitHub이 열려요. 초록색 <b>Commit changes</b>를 두 번 누르면 몇 분 뒤부터 쓸 수 없어요. 이미 받은 선물은 그대로예요.</small></div>`
+  if($('chg'))$('chg').onclick=()=>{$('word').value=code;gift.acorns=got.gift.acorns||0;gift.rare=got.gift.rare||0;$('item').value=got.gift.item??'';$('until').value=got.until||'';ticket();$('cout').hidden=true;scrollTo({top:0})}
+}
+
+// ---- pets: the coat is worked out as in coats.gd (table)
+const BODY=[['처진 귀 강아지','dog',0,[8,50,.26,1,.12,.92]],['선 귀 강아지','dog',1,[8,66,.05,1,.12,.95]],['줄무늬 고양이','cat',0,[8,48,.3,1,.12,.85]],['한 색 고양이','cat',1,[8,66,.05,1,.12,.95]]]
+const FUR=[['초코','2c1712 4c2a20 704232 936050 b98a76'],['갈색','5a2f22 80452c a8623b c88350 e6ab76'],['크림','b66a3c e29c55 f6c775 ffe097 fff4c6'],['치즈','a94825 da6829 fc9b36 ffc058 ffda76'],['검정','15141c 25242f 383744 4f4e5d 727182'],['회색','464a5b 666b7c 8a90a0 adb3be d3d7db'],['하양','a88f86 cfbbac eee2d2 fbf5e8 ffffff']].map(f=>[f[0],f[1].split(' ')])
+const PALE=[['그대로',null],['흰 털','8f8580 c9beb6 ece5dc faf6ee ffffff'],['크림색','8a6a4c c49c70 ead0a4 f8e8c8 fff8e6']].map(f=>[f[0],f[1]&&f[1].split(' ')])
+const ASK=[['meet','새 친구를 만나면?',[['rush','먼저 달려가요'],['sniff','냄새부터 맡아요'],['watch','뒤에서 지켜봐요'],['cool','모르는 척해요']]],['play','제일 좋아하는 놀이는?',[['water','물놀이'],['run','달리기'],['stroll','냄새 맡으며 산책'],['roll','뒹굴기']]],['bed','낮잠은 어디서 잘까요?',[['grass','풀밭'],['bench','벤치 옆'],['lucky','럭키 곁'],['water','탕 옆']]],['touch','쓰다듬어 주면?',[['belly','배를 보여 줘요'],['shake','온몸을 흔들어요'],['tilt','고개를 갸웃해요'],['paw','앞발을 내밀어요']]],['hello','나를 반길 때는?',[['dash','달려와요'],['walk','천천히 걸어와 앉아요'],['wave','발을 흔들어요'],['tilt','갸웃해요']]]]
+let body=0,fur=0,white=0,dots=null,taken=[],sheet=null,base=null
+const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),hex=c=>c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('')
+const smooth=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+const shade=(ramp,t)=>{t=Math.max(0,Math.min(1,t))*4;const at=Math.min(3,Math.floor(t));return mix(ramp[at],ramp[at+1],t-at)}
+function table(f,ramp,pale){
+  ramp=ramp.map(rgb);pale=pale&&pale.map(rgb);const out=new Uint8Array(98304)
+  for(let i=0;i<32768;i++){
+    const c=[i&31,i>>5&31,i>>10&31].map(v=>Math.floor(v*255/31)/255),[r,g,b]=c,light=r*.35+g*.5+b*.15,hi=Math.max(r,g,b),d=hi-Math.min(r,g,b),sat=hi?d/hi:0
+    let hue=!d?0:hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d;hue=((hue*60)+360)%360
+    let a=smooth(f[2]-.06,f[2]+.02,sat)*(1-smooth(f[3]-.03,f[3]+.05,sat))
+    a*=smooth(f[0]-5,f[0]+3,hue<350?hue:hue-360)*(1-smooth(f[1]-3,f[1]+5,hue))*smooth(f[4]*.45,f[4]*1.1+.03,light)
+    let done=mix(c,shade(ramp,(light-f[4])/(f[5]-f[4])),a)
+    if(pale)done=mix(done,shade(pale,(light-.35)/.63),smooth(.42,.55,light)*(1-smooth(.24,.34,sat)))
+    for(let k=0;k<3;k++)out[i*3+k]=Math.round(done[k]*255)
+  }
+  return out
+}
+// The colours of fur in a photo, as tools/fur.cjs finds them.
+function fromPhoto(){
+  const all=taken.flatMap(t=>t.dots).sort((a,b)=>a[3]-b[3]),n=all.length
+  const part=(a,b)=>{const few=all.slice(Math.floor(n*a),Math.ceil(n*b));return [0,1,2].map(k=>few.reduce((s,p)=>s+p[k],0)/few.length/255)}
+  const s=[part(0,.08),part(.15,.35),part(.4,.6),part(.68,.86),part(.94,1)]
+  s[0]=s[0].map(v=>v*.72);s[4]=s[4].map(v=>v+(1-v)*.22);return s.map(hex)
+}
+function ramp(){const t=+$('tone').value/100;return (fur<0?fromPhoto():FUR[fur][1]).map(h=>hex(mix(rgb(h),t<0?[0,0,0]:[1,1,1],Math.abs(t))))}
+function paint(canvas,b,pose,coat){
+  const g=canvas.getContext('2d');g.clearRect(0,0,224,200);g.drawImage(sheet,pose*224,b*200,224,200,0,0,224,200)
+  if(!coat)return
+  const im=g.getImageData(0,0,224,200),d=im.data
+  for(let i=0;i<d.length;i+=4)if(d[i+3]===255){const at=(d[i]>>3|(d[i+1]>>3)<<5|(d[i+2]>>3)<<10)*3;d[i]=coat[at];d[i+1]=coat[at+1];d[i+2]=coat[at+2]}
+  g.putImageData(im,0,0)
+}
+function show(){
+  if(!sheet)return
+  const r=ramp(),coat=table(BODY[body][3],r,PALE[white][1])
+  for(let i=0;i<4;i++)paint($('v'+i),body,i,coat)
+  $('sw').innerHTML=r.map(c=>`<i style="background:#${c}"></i>`).join('')
+  $('vn').textContent=$('name').value.trim()||'이름을 적어 주세요'
+  const press=(box,n)=>[...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+  press($('bodies'),body);press($('furs'),fur);press($('white'),white)
+}
+const buttons=(box,all,html,then)=>{box.innerHTML=all.map((a,i)=>`<button type="button" class="plain" data-n="${i}">${html(a)}</button>`).join('');box.onclick=e=>{const b=e.target.closest('[data-n]');if(b){then(+b.dataset.n);changed()}}}
+const changed=()=>{$('pout').hidden=true;watch++;$('psay2').textContent='';show()}
+buttons($('bodies'),BODY,b=>`<canvas width="224" height="200"></canvas>${b[0]}`,n=>{body=n;if(n===1&&!white)white=1})
+buttons($('furs'),FUR,f=>`<i style="background:#${f[1][2]}"></i>${f[0]}`,n=>fur=n)
+buttons($('white'),PALE,p=>p[0],n=>white=n)
+$('ask').innerHTML=ASK.map(([k,t,o])=>`<div class="f"><label for="q-${k}">${t}</label><select id="q-${k}"><option value="">묻지 않았어요</option>${o.map(([v,w])=>`<option value="${v}">${w}</option>`).join('')}</select></div>`).join('')
+$('pf').oninput=e=>{if(e.target.id!=='file')changed()}
+$('pf').onsubmit=e=>e.preventDefault()
+$('file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return
+  try{base=await createImageBitmap(file,{imageOrientation:'from-image'})}catch{$('psay').textContent='이 사진은 열 수 없어요. 화면을 찍은 사진으로 해 보세요.';return}
+  const c=$('photo'),k=Math.min(1,900/Math.max(base.width,base.height));c.width=Math.round(base.width*k);c.height=Math.round(base.height*k);c.hidden=false;taken=[];photo()
+  $('psay').textContent='털을 눌러 주세요. 밝은 곳과 그늘진 곳을 하나씩 고르면 좋아요. 사진은 어디에도 올리지 않아요.'
+}
+function photo(){
+  const c=$('photo'),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(base,0,0,c.width,c.height)
+  const r=Math.max(10,Math.round(c.width/36));for(const t of taken){g.lineWidth=r/4;g.strokeStyle='#fff';g.strokeRect(t.x-r,t.y-r,r*2,r*2);g.lineWidth=r/9;g.strokeStyle='#452a1e';g.strokeRect(t.x-r,t.y-r,r*2,r*2)}
+  $('again').hidden=!taken.length;return [g,r]
+}
+$('photo').onclick=e=>{
+  const c=$('photo'),box=c.getBoundingClientRect(),x=Math.round((e.clientX-box.left)*c.width/box.width),y=Math.round((e.clientY-box.top)*c.height/box.height)
+  const old=taken;taken=[];const [g,r]=photo();taken=old
+  const d=g.getImageData(Math.max(0,x-r),Math.max(0,y-r),r*2,r*2).data,dots=[];for(let i=0;i<d.length;i+=4)if(d[i+3]>200)dots.push([d[i],d[i+1],d[i+2],d[i]*.35+d[i+1]*.5+d[i+2]*.15])
+  if(!dots.length)return
+  taken=[...taken,{x,y,dots}].slice(-6);fur=-1;$('tone').value=0;photo();changed()
+}
+$('again').onclick=()=>{taken=[];if(fur<0)fur=0;photo();changed()}
+$('pmake').onclick=async()=>{
+  const name=$('name').value.trim();if(!name)return void($('psay2').textContent='이름을 적어 주세요.')
+  const L='ABCDEFGHJKMNPQRSTUVWXYZ23456789',draw=n=>{let s='';while(s.length<n){const v=crypto.getRandomValues(new Uint8Array(1))[0];if(v<248)s+=L[v%31]}return s}
+  const nature={};for(const [k] of ASK)if($('q-'+k).value)nature[k]=$('q-'+k).value
+  const pet={id:'p'+draw(10).toLowerCase(),name,species:BODY[body][1],variant:BODY[body][2],fur:ramp(),...PALE[white][1]&&{white:PALE[white][1]},...Object.keys(nature).length&&{nature}}
+  const code=draw(12).match(/.{4}/g).join('-'),key=await keyOf(code),text=await lock(key,{gift:{pet}})
+  keep({code,what:name+'의 초대장',day:today()})
+  bring($('pout'),{mark:await markOf(key),text,code,extra:`<p>신청한 분께 보낼 코드예요. 이 코드를 잃어버리면 다시 찾을 수 없어요.</p><span class="code">${code}</span><p><button type="button" class="plain" id="msg">보낼 글 복사</button></p>`})
+  $('msg').onclick=()=>copy(`${name}의 초대장이 도착했어요!\n게임 '오늘도 따끈해'에서 온천을 연 뒤, 설정의 '선물 코드'에 아래 코드를 적어 주세요.\n\n${code}`,$('msg'))
+}
+{const im=new Image;im.onload=()=>{sheet=im;[...document.querySelectorAll('.bodies canvas')].forEach((c,i)=>paint(c,i,0));show()};im.src='pets.png'}
+
+// ---- tabs
+function tab(pet){$('coupon').hidden=pet;$('pet').hidden=!pet;$('t-coupon').setAttribute('aria-selected',!pet);$('t-pet').setAttribute('aria-selected',pet);if(pet)show()}
+$('t-coupon').onclick=()=>{tab(false);history.replaceState(null,'','#')}
+$('t-pet').onclick=()=>{tab(true);history.replaceState(null,'','#pet')}
+tab(location.hash==='#pet');ticket();list()
+}
+</script>
+</body>
+</html>
